@@ -1,0 +1,360 @@
+:root {
+  --blue-500: #007bff;
+  --blue-600: #0056d2;
+  --green-600: #28a745;
+  --green-700: #1e7e34;
+  --hero-bg-1: #eef8ff; /* suave */
+  --hero-bg-2: #f6eefb;
+  --hero-bg-3: #fff8f3;
+  --text: #333;
+}
+
+/* reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 36px;
+  border-bottom: 1px solid #eee;
+}
+header .logo {
+  font-weight: 700;
+}
+header nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.auth a {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.btn-cadastro {
+  background: var(--blue-500);
+  color: #fff;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 78vh; /* ocupa bastante tela */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+  background: linear-gradient(
+    135deg,
+    var(--hero-bg-1) 0%,
+    var(--hero-bg-2) 45%,
+    var(--hero-bg-3) 100%
+  );
+  overflow: hidden;
+}
+
+/* shapes (quadrados suaves) */
+.hero-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.shape {
+  position: absolute;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  opacity: 0.16;
+  transform: rotate(12deg);
+  backdrop-filter: blur(0.5px);
+}
+/* custom positions and colors */
+.shape.s1 {
+  width: 160px;
+  height: 160px;
+  left: 6%;
+  top: 12%;
+  background: rgba(0, 123, 255, 0.07);
+}
+.shape.s2 {
+  width: 220px;
+  height: 220px;
+  right: 9%;
+  bottom: 16%;
+  background: rgba(106, 13, 173, 0.06);
+  transform: rotate(-8deg);
+}
+.shape.s3 {
+  width: 120px;
+  height: 120px;
+  left: 50%;
+  top: 6%;
+  background: rgba(40, 167, 69, 0.05);
+  transform: translateX(-50%) rotate(6deg);
+}
+
+/* Hero geral */
+.hero {
+  position: relative;
+  height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+
+  /* Novo gradiente mais visível */
+  background: linear-gradient(135deg, #d0e6ff, #e6fff5, #f0f4ff);
+  overflow: hidden;
+}
+
+/* Formas de fundo */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  transform: rotate(15deg);
+}
+
+.hero::before {
+  width: 180px;
+  height: 180px;
+  top: 10%;
+  left: 8%;
+  background: rgba(0, 123, 255, 0.15);
+}
+
+.hero::after {
+  width: 220px;
+  height: 220px;
+  bottom: 15%;
+  right: 10%;
+  background: rgba(40, 167, 69, 0.15);
+}
+
+/* Conteúdo do hero */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+/* Título */
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #222; /* mais contraste */
+}
+
+/* Gradientes no título */
+.hero .talentos {
+  font-size: 3.2rem;
+  background: linear-gradient(90deg, #007bff, #6a0dad, #8b0044);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero .oportunidades {
+  font-size: 3.2rem;
+  background: linear-gradient(90deg, #00b894, #00cec9, #0984e3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtítulo */
+.hero-subtitle {
+  font-size: 1.3rem;
+  margin-top: 20px;
+  color: #444; /* contraste maior */
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* search bar no hero */
+.search-bar {
+  margin: 22px auto 10px;
+  display: flex;
+  max-width: 620px;
+  gap: 0;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.search-bar input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 0;
+  outline: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+.search-bar button {
+  padding: 12px 20px;
+  border: 0;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.search-bar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 123, 255, 0.12);
+}
+
+/* stats */
+.stats {
+  display: flex;
+  gap: 80px; /* já tem isso, que é o espaçamento entre os itens */
+  justify-content: center;
+  margin-top: 18px;
+  font-weight: 600;
+  color: #2f2f2f;
+}
+
+.stats div {
+  font-size: 0.98rem;
+  line-height: 1.1;
+}
+
+.stats-user {
+  color: red;
+  font-size: 40px;
+}
+
+.stats-sales {
+  color: rgb(11, 198, 11);
+  font-size: 40px;
+}
+
+.stats-review {
+  color: rgb(255, 183, 0);
+  font-size: 40px;
+}
+/* cards e botões (mantive seus estilos anteriores) */
+.como-usar {
+  padding: 56px 20px;
+  text-align: center;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.card {
+  width: 320px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  text-align: left;
+}
+.card.contratar {
+  background: #e6f2ff;
+  border: 2px solid var(--blue-500);
+}
+.card.vender {
+  background: #e6ffe6;
+  border: 2px solid var(--green-600);
+}
+.btn-card {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transition: all 0.2s;
+}
+.btn-card.azul {
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+}
+.btn-card.verde {
+  background: linear-gradient(135deg, var(--green-600), var(--green-700));
+}
+.btn-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* recursos e footer (simples) */
+.recursos {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  padding: 36px 20px;
+}
+footer {
+  background: #0a0a0a;
+  color: #ddd;
+  padding: 36px 20px;
+}
+.footer-links {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+}
+
+/* responsividade */
+@media (max-width: 860px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero {
+    padding: 36px 14px;
+    min-height: 70vh;
+  }
+  .shape.s2 {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    padding: 12px 14px;
+  }
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  .talentos,
+  .oportunidades {
+    font-size: 1.8rem;
+  }
+  .search-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search-bar button {
+    width: 100%;
+  }
+  .stats {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+h5 {
+  font-size: 20px;
+  margin-top: 20px;
+  margin-bottom: 5px;
+}
